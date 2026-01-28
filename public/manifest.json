@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "ShadowGuard POC",
+  "version": "1.0.2",
+  "description": "Monitor and secure browser-based AI usage.",
+  "permissions": [
+    "storage",
+    "scripting",
+    "management"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "index.html"
+  },
+  "background": {
+    "service_worker": "src/background/index.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content/index.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content/bridge.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
